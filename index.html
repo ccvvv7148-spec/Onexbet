@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1XBET - التحقق من المكافآت الحصرية</title>
+    <!-- استيراد خط كايو الأنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0e1b2a;
+            --secondary-bg: #1b2838;
+            --accent-blue: #1877f2;
+            --accent-yellow: #f3c614;
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            background-image: radial-gradient(circle at 50% 0%, #172a45 0%, #0e1b2a 70%);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .top-banner {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(27, 40, 56, 0.5);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .top-banner span {
+            color: var(--accent-yellow);
+            font-weight: 700;
+        }
+
+        .main-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .container {
+            background: var(--secondary-bg);
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            border-top: 4px solid var(--accent-blue);
+            position: relative;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .logo span {
+            background: var(--accent-blue);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 4px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 15px;
+            background-color: #0b1622;
+            border: 1.5px solid #2a3b52;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-yellow);
+            box-shadow: 0 0 8px rgba(243, 198, 20, 0.3);
+            outline: none;
+        }
+
+        /* تخصيص زر رفع الملفات */
+        .file-upload-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .file-upload-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-upload-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #0b1622;
+            border: 1.5px dashed var(--accent-blue);
+            border-radius: 6px;
+            color: #60a5fa;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .file-upload-wrapper:hover .file-upload-btn {
+            background-color: rgba(24, 119, 242, 0.1);
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+
+        button.action-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent-yellow) 0%, #d4aa10 100%);
+            border: none;
+            border-radius: 6px;
+            color: #0b1622;
+            font-size: 16px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(243, 198, 20, 0.2);
+            margin-top: 5px;
+        }
+
+        button.action-btn:hover {
+            background: linear-gradient(135deg, #ffd700 0%, #e2b60e 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(243, 198, 20, 0.35);
+        }
+
+        .result-card, .transfer-section {
+            display: none;
+            margin-top: 20px;
+            background-color: #0b1622;
+            border: 1.5px solid var(--accent-yellow);
+            padding: 18px;
+            border-radius: 10px;
+            text-align: right;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card h3, .transfer-section h3 {
+            color: var(--accent-yellow);
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .result-item {
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+        }
+
+        .result-item span {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .note-box {
+            font-size: 12px;
+            color: #cbd5e1;
+            background: #152232;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            text-align: center;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .verified-badge-box {
+            background: #11261d;
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #4ade80;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            margin: 15px 0;
+        }
+
+        .transfer-info-box {
+            background: #152232;
+            border: 1px solid rgba(243, 198, 20, 0.3);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .transfer-info-box span {
+            color: var(--accent-yellow);
+            font-size: 16px;
+            font-weight: 900;
+            display: block;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .system-alert {
+            font-size: 11px;
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px dashed rgba(239, 68, 68, 0.3);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .success-deposit-note {
+            font-size: 12px;
+            color: #4ade80;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .error-msg {
+            color: #f87171;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+            padding-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <div>🔒 اتصال امن وموثق</div>
+        <div>دعم الشركاء: <span>نشط</span></div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo">1X<span>BET</span></div>
+            </div>
+            <p class="subtitle">نظام التحقق الرسمي من المكافآت والحسابات</p>
+
+            <!-- نموذج البحث الأول -->
+            <div id="searchSection">
+                <div class="form-group">
+                    <label for="accountId">رقم المعرف (ID) الخاص بالحساب:</label>
+                    <input type="number" id="accountId" placeholder="أدخل رقم الحساب هنا">
+                </div>
+
+                <button class="action-btn" onclick="checkBonus()">فحص المكافأة</button>
+            </div>
+
+            <!-- بطاقة النتيجة -->
+            <div class="result-card" id="resultCard">
+                <h3>✨ تم التحقق من المكافأة المتاحة بنجاح</h3>
+                
+                <div class="result-item">
+                    اسم الحساب: <span id="resName"></span>
+                </div>
+                
+                <div class="result-item" style="align-items: flex-start;">
+                    قيمة المكافأة لحسابك: <span style="color: #4ade80; text-align: left; line-height: 1.4;" id="resBonus">10000 جنيه مصري</span>
+                </div>
+
+                <div class="note-box">
+                    ✨ يتم إضافة المكافأة مباشرة إلى الحساب الأساسي
+                </div>
+                
+                <div class="verified-badge-box">
+                    تم إرسال إشعار التحقق (شريك رسمي) إلى حسابك لتأكيد المصداقية ✅
+                </div>
+
+                <hr class="divider">
+
+                <div class="result-item">
+                    مبلغ استرداد المكافأة: <span style="color: var(--accent-yellow);" id="resRefund">1500 جنيه</span>
+                </div>
+                
+                <button class="action-btn" onclick="openTransferPage()">الحصول على المكافأة 🚀</button>
+            </div>
+
+            <!-- صفحة إدخال بيانات التحويل الجديدة -->
+            <div class="transfer-section" id="transferSection">
+                <h3>💳 استكمال بيانات تحويل واستلام المكافأة</h3>
+                
+                <div class="transfer-info-box">
+                    يرجى تحويل مبلغ الاسترداد (1500 جنيه) إلى رقم الهاتف المعتمد للتحويلات:
+                    <span id="targetPhoneNum">01015406118</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="receiveId">رقم حسابك المراد استلام الأموال عليه:</label>
+                    <input type="number" id="receiveId" placeholder="أدخل رقم حساب الاستلام">
+                </div>
+
+                <div class="form-group">
+                    <label for="senderPhone">رقم هاتفك المحمول (الذي تم التحويل منه):</label>
+                    <input type="tel" id="senderPhone" placeholder="أدخل رقم هاتفك المحمول (11 رقم)">
+                </div>
+
+                <div class="form-group">
+                    <label>لقطة شاشة بعملية التحويل الناجحة:</label>
+                    <div class="file-upload-wrapper">
+                        <button class="file-upload-btn">📁 اضغط هنا لإرفاق لقطة الشاشة</button>
+                        <input type="file" id="screenshotFile" accept="image/*" onchange="updateFileName(this)">
+                    </div>
+                    <div id="fileNameDisplay" style="font-size: 11px; color: var(--accent-yellow); margin-top: 5px; text-align: center;"></div>
+                </div>
+
+                <div class="success-deposit-note">
+                    💎 ملاحظة: سيتم ايداع 11500 جنيه مصري بعد التحويل وتأكيد العملية.
+                </div>
+
+                <button class="action-btn" onclick="submitTransferData()">تأكيد وإرسال الطلب 📤</button>
+
+                <!-- رسالة الخطأ المخصصة -->
+                <div class="error-msg" id="transferErrorMsg" style="display: none; margin-top: 15px;">
+                    ⚠️ برجاء إكمال جميع البيانات
+                </div>
+
+                <div class="system-alert">
+                    ⚠️ تنبيه هام: تحقق من ادخال جميع البيانات بالشكل الصحيح لتجنب تأخير المعالجة.
+                </div>
+            </div>
+
+            <div class="error-msg" id="errorMsg">
+                ⚠️ عذراً: رقم الحساب غير مسجل ضمن قائمة الحسابات المؤهلة للمكافأة.
+            </div>
+
+            <!-- رسالة النجاح النهائية -->
+            <div id="finalSuccessMsg" style="display: none; padding: 20px; text-align: center; animation: fadeIn 0.4s ease;">
+                <div style="font-size: 45px; margin-bottom: 10px;">🎉</div>
+                <h3 style="color: #4ade80; margin-bottom: 10px; font-size: 16px;">تم إرسال طلبك بنجاح!</h3>
+                <p style="font-size: 12px; color: var(--text-muted); line-height: 1.6;">جارٍ مراجعة تفاصيل التحويل وإيداع مبلغ 11500 جنيه مصري في حسابك خلال دقائق معدودة.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 1XBET - نظام التحقق الرسمي
+    </footer>
+
+    <script>
+        let currentInputId = "";
+
+        function checkBonus() {
+            const idInput = document.getElementById("accountId").value.trim();
+            const resultCard = document.getElementById("resultCard");
+            const errorMsg = document.getElementById("errorMsg");
+
+            resultCard.style.display = "none";
+            errorMsg.style.display = "none";
+
+            if (idInput === "") {
+                return;
+            }
+
+            currentInputId = idInput;
+
+            if (idInput === "763822343") {
+                setResult("Kamal e*****hg");
+            } else if (idInput === "451718391") {
+                setResult("t*gr h**sv");
+            } else if (idInput === "1726343225") {
+                setResult("mrawan m*****ud");
+            } else if (idInput === "1525928877") {
+                setResult("محمد هاشم");
+            } else if (idInput === "1450945007") {
+                setResult("عبدالله محمد");
+            } else if (idInput === "1103744347") {
+                setResult("نور ف**ات");
+            } else if (idInput === "962942751") {
+                setResult("ع*رو ع *رو");
+            } else if (idInput === "1015541545") {
+                setResult("Mohamad k**il");
+            } else if (idInput === "938812435") {
+                setResult("amar atia");
+            } else if (idInput === "1531034219") {
+                setResult("حسن ا*****رة");
+            } else if (idInput === "722015285") {
+                setResult("Mohamed Mohamed");
+            } else if (idInput === "1573560115") {
+                setResult("Mohamad h***an");
+            } else if (idInput === "773535221") {
+                setResult("هاني ع*******طي");
+            } else if (idInput === "1713564701") {
+                setResult("ل*تى محمد");
+            } else if (idInput === "513913475") {
+                setResult("mostafa a*******ed");
+            } else if (idInput === "630705643") {
+                setResult("ح**ده ا***لب");
+            } else if (idInput === "1026403819") {
+                setResult("محمود ال****اني");
+            } else if (idInput === "812692487") {
+                setResult("ع*********زب س***ان");
+            } else if (idInput === "1666850559") {
+                setResult("A***af Abduilah");
+            } else if (idInput === "644426541") {
+                setResult("Mohamad Mahmoud");
+            } else if (idInput === "988046385") {
+                setResult("hhf ggx");
+            } else {
+                errorMsg.style.display = "block";
+            }
+
+            function setResult(name) {
+                document.getElementById("resName").innerText = name;
+                resultCard.style.display = "block";
+            }
+        }
+
+        function openTransferPage() {
+            document.getElementById("searchSection").style.display = "none";
+            document.getElementById("resultCard").style.display = "none";
+            document.getElementById("transferSection").style.display = "block";
+            document.getElementById("receiveId").value = currentInputId;
+        }
+
+        function updateFileName(input) {
+            const display = document.getElementById("fileNameDisplay");
+            if (input.files && input.files[0]) {
+                display.innerText = "تم اختيار الصورة: " + input.files[0].name;
+            } else {
+                display.innerText = "";
+            }
+        }
+
+        function submitTransferData() {
+            const receiveId = document.getElementById("receiveId").value.trim();
+            const senderPhone = document.getElementById("senderPhone").value.trim();
+            const fileInput = document.getElementById("screenshotFile").files[0];
+            const transferErrorMsg = document.getElementById("transferErrorMsg");
+
+            transferErrorMsg.style.display = "none";
+
+            // التحقق من الحقول الفارغة أو عدم إرفاق الصورة
+            if (receiveId === "" || senderPhone === "" || !fileInput) {
+                transferErrorMsg.innerText = "⚠️ برجاء إكمال جميع البيانات";
+                transferErrorMsg.style.display = "block";
+                return;
+            }
+
+            // التحقق مما إذا كان رقم الهاتف أقل من 11 رقم
+            if (senderPhone.length < 11) {
+                transferErrorMsg.innerText = "⚠️ تأكد من إدخال الرقم بشكل صحيح";
+                transferErrorMsg.style.display = "block";
+                return;
+            }
+
+            // إخفاء نموذج التحويل وإظهار رسالة النجاح النهائية
+            document.getElementById("transferSection").style.display = "none";
+            document.getElementById("finalSuccessMsg").style.display = "block";
+        }
+    </script>
+</body>
+</html>
+
